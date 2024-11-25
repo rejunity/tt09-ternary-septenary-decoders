@@ -17,7 +17,7 @@ module tt_um_rejunity_decoder (
 );
 
   // All output pins must be assigned. If not used, assign to 0.
-  assign uio_oe  = 8'b0111_1111;
+  assign uio_oe  = 8'b1111_1111;
 
   // List all unused inputs to prevent warnings
   wire _unused = &{clk, rst_n, 1'b0};
@@ -61,12 +61,15 @@ module tt_um_rejunity_decoder (
   );
 
   wire [1:0] selector = {~ena, uio_in[7]};
-  assign uo_out  = selector == 0 ? weights7[ 7:0] : 
-                   selector == 1 ? weights3[ 7:0] :
-                                   weights6[ 7:0];
-  assign uio_out = selector == 0 ? weights7[14:8] : 
-                   selector == 1 ? weights3[14:8] :
-                                   weights6[14:8];
+  // assign uo_out  = selector == 0 ? weights7[ 7:0] : 
+  //                  selector == 1 ? weights3[ 7:0] :
+  //                                  weights6[ 7:0];
+  // assign uio_out = selector == 0 ? weights7[14:8] : 
+  //                  selector == 1 ? weights3[14:8] :
+  //                                  weights6[14:8];
+
+  assign uo_out  = weights3[ 7:0];
+  assign uio_out = weights3[15:8];
 
 endmodule
 
